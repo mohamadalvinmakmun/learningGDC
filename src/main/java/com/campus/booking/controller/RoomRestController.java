@@ -32,7 +32,7 @@ public class RoomRestController {
         return roomService.addRoom(room);
     }
 
-    @PutMapping
+    @PutMapping("/{id}")
     public BookingHistory bookRoom(@PathVariable Long id, @RequestBody BookingRequestDTO request) {
         return roomService.bookRoom(id, request);
     }

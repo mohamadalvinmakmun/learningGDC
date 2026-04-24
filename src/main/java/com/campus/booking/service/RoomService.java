@@ -32,12 +32,12 @@ public class RoomService {
                 .orElseThrow(() -> new RuntimeException("Ruangan tidak ditemukan!"));
     }
 
-    @CacheEvict(value = "rooms", allEntries = true)
+    @CacheEvict(value = {"rooms", "available_rooms"}, allEntries = true)
     public Room addRoom(Room room) {
         return roomRepository.save(room);
     }
 
-    @CacheEvict(value = {"rooms", "room"}, allEntries = true)
+    @CacheEvict(value = {"rooms", "room", "available_rooms"}, allEntries = true)
     public BookingHistory bookRoom(Long id, BookingRequestDTO request) {
         Room room = getRoomById(id);
 
@@ -57,11 +57,17 @@ public class RoomService {
         return bookingHistoryRepository.save(history);
     }
 
-    @CacheEvict(value = {"rooms", "room"}, allEntries = true)
+    @CacheEvict(value = {"rooms", "room", "available_rooms"}, allEntries = true)
     public void deleteRoom(Long id) {
         if (!roomRepository.existsById(id)) {
             throw new RuntimeException("Ruangan tidak ditemukan!");
         }
         roomRepository.deleteById(id);
+    }
+
+    @Cacheable(value = "available_rooms")
+    public List<Room> getAvailableRooms() {
+        System.out.println("LOG: Mencari ruangan AVAILABLE dari MySQL....");
+        return roomRepository.findByStatus("AVAILABLE");
     }
 }

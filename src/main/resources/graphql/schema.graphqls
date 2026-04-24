@@ -1,0 +1,20 @@
+type Room {
+    id: ID!
+    roomName: String!
+    building: String!
+    capacity: Int!
+    status: String!
+    bookingHistories: [BookingHistory] # Relasi One-to-Many
+}
+
+type BookingHistory {
+    id: ID!
+    studentName: String!
+    purpose: String!
+    bookingTime: String!
+}
+
+type Query {
+    getAllRooms: [Room]
+    getAvailableRooms: [Room]
+}
